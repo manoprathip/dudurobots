@@ -238,6 +238,54 @@ section{position:relative}
 .sim-log li .dot{width:9px;height:9px;border-radius:50%;background:rgba(243,248,236,.3);margin-top:5px;flex:none}
 .sim-log li.done .dot{background:var(--lime);box-shadow:0 0 12px var(--lime)}
 
+
+/* ---------- solutions robot animation: drive + blink + tyres + display shine ---------- */
+.panel-media{container-type:size}
+.panel-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+.panel-fx{position:absolute;left:50%;top:50%;aspect-ratio:1400/788;width:max(104cqw,calc(104cqh * 1400 / 788));transform:translate(-50%,-50%);animation:solBob 3.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.panel-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.sol-ov{position:absolute;inset:0;pointer-events:none;display:none}
+.panel-media[data-mode="food"] .ov-food,.panel-media[data-mode="vending"] .ov-vending,.panel-media[data-mode="hero"] .ov-hero{display:block}
+.s-lid{position:absolute;background:radial-gradient(ellipse at 50% 42%,rgba(9,16,12,.97) 55%,rgba(9,16,12,0) 78%);border-radius:50%;transform:scaleY(0);transform-origin:50% 0;transition:transform .09s cubic-bezier(.6,0,.9,.4)}
+.s-dash{position:absolute;height:.7%;border-radius:99px;background:repeating-linear-gradient(90deg,#c6ff7d 0 6px,transparent 6px 9px);box-shadow:0 0 10px rgba(168,236,63,.9);opacity:0;transition:opacity .05s}
+.panel-fx.blinking .s-lid{transform:scaleY(1)}
+.panel-fx.blinking .s-dash{opacity:1;transition-delay:.055s}
+.panel-fx.opening .s-lid{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
+.s-wheel{position:absolute;border-radius:50%;overflow:hidden;opacity:.8}
+.s-wheel i{position:absolute;inset:-15%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 20deg,rgba(8,27,16,.4) 24deg 36deg,rgba(198,255,125,.7) 38deg 44deg,transparent 48deg 110deg,rgba(8,27,16,.35) 114deg 126deg,transparent 130deg 200deg,rgba(198,255,125,.55) 204deg 210deg,transparent 214deg 290deg,rgba(8,27,16,.3) 294deg 306deg,transparent 310deg);animation:wheelRock 11s cubic-bezier(.45,0,.55,1) infinite alternate}
+.s-shine{position:absolute;overflow:hidden;border-radius:12%/16%}
+.s-shine::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);transform:translateX(-70%);animation:displayShine 5.5s ease-in-out infinite}
+@keyframes solBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
+@keyframes displayShine{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
+/* food robot */
+.ov-food .s-lid.l{left:24.7%;top:56.2%;width:3.7%;height:8.4%}
+.ov-food .s-lid.r{left:30.4%;top:56.2%;width:3.9%;height:8.4%}
+.ov-food .s-dash.l{left:25.6%;top:61.8%;width:1.9%}
+.ov-food .s-dash.r{left:31.4%;top:61.8%;width:2%}
+.ov-food .s-wheel.a{left:26.6%;top:79.5%;width:3.2%;height:5.4%}
+.ov-food .s-wheel.b{left:40.8%;top:79.8%;width:3.6%;height:5.8%}
+.ov-food .s-wheel.c{left:53.4%;top:78.2%;width:3.4%;height:5.4%}
+.ov-food .s-shine{left:44.6%;top:52.6%;width:11.2%;height:17.6%}
+/* vending robot */
+.ov-vending .s-lid.l{left:18.9%;top:62.6%;width:3.4%;height:4.6%}
+.ov-vending .s-lid.r{left:26.4%;top:62.6%;width:3.8%;height:4.6%}
+.ov-vending .s-dash.l{left:19.5%;top:65.6%;width:2.3%}
+.ov-vending .s-dash.r{left:27.2%;top:65.6%;width:2.5%}
+.ov-vending .s-wheel.a{left:27.6%;top:68.6%;width:7.6%;height:13.2%}
+.ov-vending .s-wheel.b{left:62.6%;top:65.4%;width:7.8%;height:13.4%}
+.ov-vending .s-shine{left:44.2%;top:30%;width:21.4%;height:37.4%}
+/* retail / hero robot */
+.ov-hero .s-lid.l{left:35.55%;top:44.6%;width:3.05%;height:7.6%}
+.ov-hero .s-lid.r{left:41.7%;top:44.6%;width:4.4%;height:7.6%}
+.ov-hero .s-dash.l{left:36.15%;top:49.6%;width:1.95%}
+.ov-hero .s-dash.r{left:42.6%;top:49.6%;width:2.8%}
+.ov-hero .s-wheel.a{left:53.2%;top:68.1%;width:8.6%;height:14.8%}
+.ov-hero .s-wheel.b{left:65.2%;top:68.1%;width:8.6%;height:14.8%}
+.ov-hero .s-wheel.c{left:76.7%;top:68.1%;width:8.6%;height:14.8%}
+.ov-hero .s-wheel.d{left:31.8%;top:69.3%;width:7.2%;height:13.4%;opacity:.55}
+.ov-hero .s-shine{left:60.7%;top:34.1%;width:14.7%;height:22.5%}
+@media(prefers-reduced-motion:reduce){.panel-drive,.panel-fx,.s-wheel i,.s-shine::after{animation:none!important}.s-lid,.s-dash{display:none}}
+
 /* ---------- hero robot animation v2: subtle drive + LED blink + perspective side ads ---------- */
 .hero-stage{height:min(72svh,680px);container-type:size}
 .hero-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
@@ -401,8 +449,7 @@ section{position:relative}
         <ul class="panel-list" id="panelList"></ul>
         <div><a class="btn btn-lime magnetic" href="#contact" id="panelCta">Parliamo di consegna cibo <span class="arr">↗</span></a></div>
       </div>
-      <div class="panel-media">
-        <img id="panelImg" data-img="food" src="" alt="Robot DUDU che consegna un ordine di cibo in un centro commerciale">
+      <div class="panel-media" id="panelMedia" data-mode="food"><div class="panel-drive"><div class="panel-fx" id="panelFx"><img id="panelImg" data-img="food" src="" alt="Robot DUDU che consegna un ordine di cibo in un centro commerciale"><div class="sol-ov ov-food" aria-hidden="true"><div class="s-shine"></div><div class="s-lid l"></div><div class="s-lid r"></div><div class="s-dash l"></div><div class="s-dash r"></div><div class="s-wheel a"><i></i></div><div class="s-wheel b"><i></i></div><div class="s-wheel c"><i></i></div></div><div class="sol-ov ov-vending" aria-hidden="true"><div class="s-shine"></div><div class="s-lid l"></div><div class="s-lid r"></div><div class="s-dash l"></div><div class="s-dash r"></div><div class="s-wheel a"><i></i></div><div class="s-wheel b"><i></i></div></div><div class="sol-ov ov-hero" aria-hidden="true"><div class="s-shine"></div><div class="s-lid l"></div><div class="s-lid r"></div><div class="s-dash l"></div><div class="s-dash r"></div><div class="s-wheel a"><i></i></div><div class="s-wheel b"><i></i></div><div class="s-wheel c"><i></i></div><div class="s-wheel d"><i></i></div></div></div></div>
         <span class="panel-tag mono" id="panelTag">● Concept pilota live · Globo Busnago</span>
       </div>
     </div>
@@ -947,7 +994,7 @@ function setTab(i){
     document.getElementById("panelTitle").textContent=s.t;
     document.getElementById("panelText").textContent=s.p;
     document.getElementById("panelList").innerHTML=s.list.map(function(x){return "<li>"+x+"</li>"}).join("");
-    var img=document.getElementById("panelImg"); img.src=s.img; img.alt=s.alt;
+    var img=document.getElementById("panelImg"); img.src=s.img; img.alt=s.alt; document.getElementById("panelMedia").dataset.mode=["food","vending","hero","vending"][i];
     document.getElementById("panelTag").textContent=s.tag;
     document.getElementById("panelCta").firstChild.textContent=s.cta+" ";
   };
@@ -955,7 +1002,7 @@ function setTab(i){
     gsap.to(panel,{opacity:0,y:16,duration:.28,ease:"power2.in",onComplete:function(){
       apply();
       gsap.fromTo(panel,{opacity:0,y:26},{opacity:1,y:0,duration:.55,ease:"power3.out"});
-      gsap.fromTo("#panelImg",{scale:1.18},{scale:1,duration:.9,ease:"power3.out"});
+      gsap.fromTo("#panelFx",{scale:1.06,xPercent:-50,yPercent:-50},{scale:1,xPercent:-50,yPercent:-50,duration:.9,ease:"power3.out"});
       gsap.fromTo("#panelList li",{opacity:0,x:-18},{opacity:1,x:0,duration:.45,stagger:.09,ease:"power3.out",delay:.1});
     }});
   } else apply();
@@ -964,6 +1011,28 @@ document.querySelectorAll(".tab").forEach(function(t){
   t.addEventListener("click", function(){ setTab(+t.dataset.tab); });
 });
 setTab(0);
+
+
+/* solutions robot blink (irregular, like hero) */
+(function(){
+  var fx=document.getElementById("panelFx"); if(!fx||reduced) return;
+  function blink(done){
+    fx.classList.remove("opening"); fx.classList.add("blinking");
+    setTimeout(function(){ fx.classList.add("opening"); fx.classList.remove("blinking"); setTimeout(done,180); },150);
+  }
+  function schedule(){
+    setTimeout(function(){ blink(function(){ if(Math.random()<0.18){ setTimeout(function(){ blink(schedule); },190); } else schedule(); }); },2400+Math.random()*3600);
+  }
+  schedule();
+})();
+
+
+/* solutions fx cover sizing (exact image aspect at any panel size) */
+(function(){
+  var m=document.getElementById("panelMedia"),fx=document.getElementById("panelFx"); if(!m||!fx) return;
+  function size(){ var w=Math.max(m.clientWidth,m.clientHeight*1400/788)*1.04; fx.style.width=w+"px"; }
+  size(); window.addEventListener("resize",size); setTimeout(size,300);
+})();
 
 /* ---------- ad creative rotator ---------- */
 var creatives=document.querySelectorAll(".ad-creative"), dotsWrap=document.getElementById("adDots"), adIdx=0, adTimer=null;

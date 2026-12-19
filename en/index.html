@@ -130,7 +130,7 @@ h1 .dot{color:var(--lime)}
 
 /* tyres: rotating rim highlights on every wheel, synced to 11s drive sway */
 .wheel{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none;opacity:.55}
-.wheel i{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18deg,rgba(10,20,14,.30) 26deg 40deg,rgba(255,255,255,.28) 46deg 54deg,transparent 62deg 78deg,rgba(10,20,14,.26) 86deg 100deg,rgba(255,255,255,.22) 106deg 114deg,transparent 122deg 138deg,rgba(10,20,14,.30) 146deg 160deg,rgba(255,255,255,.28) 166deg 174deg,transparent 182deg 198deg,rgba(10,20,14,.26) 206deg 220deg,rgba(255,255,255,.22) 226deg 234deg,transparent 242deg 258deg,rgba(10,20,14,.30) 266deg 280deg,rgba(255,255,255,.28) 286deg 294deg,transparent 302deg 318deg,rgba(10,20,14,.26) 326deg 340deg,rgba(255,255,255,.22) 346deg 354deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);filter:blur(.4px);animation:wheelSpin 7s linear infinite;will-change:transform}
+.wheel i{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18deg,rgba(10,20,14,.55) 26deg 40deg,rgba(255,255,255,.45) 46deg 54deg,transparent 62deg 78deg,rgba(10,20,14,.48) 86deg 100deg,rgba(255,255,255,.38) 106deg 114deg,transparent 122deg 138deg,rgba(10,20,14,.55) 146deg 160deg,rgba(255,255,255,.45) 166deg 174deg,transparent 182deg 198deg,rgba(10,20,14,.48) 206deg 220deg,rgba(255,255,255,.38) 226deg 234deg,transparent 242deg 258deg,rgba(10,20,14,.55) 266deg 280deg,rgba(255,255,255,.45) 286deg 294deg,transparent 302deg 318deg,rgba(10,20,14,.48) 326deg 340deg,rgba(255,255,255,.38) 346deg 354deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);filter:blur(.4px);animation:wheelSpin 3.5s linear infinite;will-change:transform}
 @keyframes wheelSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 .wheel.w1{left:53.2%;top:68.1%;width:8.6%;height:14.8%}
 .wheel.w2{left:65.2%;top:68.1%;width:8.6%;height:14.8%}
@@ -241,21 +241,22 @@ section{position:relative}
 
 /* ---------- solutions robot animation: drive + blink + tyres + display shine ---------- */
 .panel-media{container-type:size}
-.panel-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
-.panel-fx{position:absolute;left:50%;top:50%;aspect-ratio:1400/788;width:max(104cqw,calc(104cqh * 1400 / 788));transform:translate(-50%,-50%);animation:solBob 3.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+.panel-drive{position:absolute;inset:0;animation:solDrive 5.5s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+@keyframes solDrive{from{transform:translateX(-26px)}to{transform:translateX(26px)}}
+.panel-fx{position:absolute;left:50%;top:50%;aspect-ratio:1400/788;width:max(104cqw,calc(104cqh * 1400 / 788));transform:translate(-50%,-50%);animation:solBob 2.8s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
 .panel-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
 .sol-ov{position:absolute;inset:0;pointer-events:none;display:none}
 .panel-media[data-mode="food"] .ov-food,.panel-media[data-mode="vending"] .ov-vending,.panel-media[data-mode="hero"] .ov-hero{display:block}
 .s-lid{position:absolute;background:radial-gradient(ellipse at 50% 42%,rgba(9,16,12,.97) 55%,rgba(9,16,12,0) 78%);border-radius:50%;transform:scaleY(0);transform-origin:50% 0;transition:transform .09s cubic-bezier(.6,0,.9,.4)}
-.s-dash{position:absolute;height:.7%;border-radius:99px;background:repeating-linear-gradient(90deg,#c6ff7d 0 6px,transparent 6px 9px);box-shadow:0 0 10px rgba(168,236,63,.9);opacity:0;transition:opacity .05s}
+.s-dash{position:absolute;height:1.1%;border-radius:99px;background:repeating-linear-gradient(90deg,#c6ff7d 0 6px,transparent 6px 9px);box-shadow:0 0 10px rgba(168,236,63,.9);opacity:0;transition:opacity .05s}
 .panel-fx.blinking .s-lid{transform:scaleY(1)}
 .panel-fx.blinking .s-dash{opacity:1;transition-delay:.055s}
 .panel-fx.opening .s-lid{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
-.s-wheel{position:absolute;border-radius:50%;overflow:hidden;opacity:.5}
-.s-wheel i{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18deg,rgba(10,20,14,.30) 26deg 40deg,rgba(255,255,255,.28) 46deg 54deg,transparent 62deg 78deg,rgba(10,20,14,.26) 86deg 100deg,rgba(255,255,255,.22) 106deg 114deg,transparent 122deg 138deg,rgba(10,20,14,.30) 146deg 160deg,rgba(255,255,255,.28) 166deg 174deg,transparent 182deg 198deg,rgba(10,20,14,.26) 206deg 220deg,rgba(255,255,255,.22) 226deg 234deg,transparent 242deg 258deg,rgba(10,20,14,.30) 266deg 280deg,rgba(255,255,255,.28) 286deg 294deg,transparent 302deg 318deg,rgba(10,20,14,.26) 326deg 340deg,rgba(255,255,255,.22) 346deg 354deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);filter:blur(.4px);animation:wheelSpin 7s linear infinite;will-change:transform}
+.s-wheel{position:absolute;border-radius:50%;overflow:hidden;opacity:.9}
+.s-wheel i{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 18deg,rgba(10,20,14,.55) 26deg 40deg,rgba(255,255,255,.45) 46deg 54deg,transparent 62deg 78deg,rgba(10,20,14,.48) 86deg 100deg,rgba(255,255,255,.38) 106deg 114deg,transparent 122deg 138deg,rgba(10,20,14,.55) 146deg 160deg,rgba(255,255,255,.45) 166deg 174deg,transparent 182deg 198deg,rgba(10,20,14,.48) 206deg 220deg,rgba(255,255,255,.38) 226deg 234deg,transparent 242deg 258deg,rgba(10,20,14,.55) 266deg 280deg,rgba(255,255,255,.45) 286deg 294deg,transparent 302deg 318deg,rgba(10,20,14,.48) 326deg 340deg,rgba(255,255,255,.38) 346deg 354deg,transparent 360deg);-webkit-mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);mask:radial-gradient(circle,transparent 50%,#000 60%,#000 90%,transparent 98%);filter:blur(.4px);animation:wheelSpin 3.5s linear infinite;will-change:transform}
 .s-shine{position:absolute;overflow:hidden;border-radius:12%/16%}
-.s-shine::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.28) 50%,transparent 58%);transform:translateX(-70%);animation:displayShine 5.5s ease-in-out infinite}
-@keyframes solBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 3px))}}
+.s-shine::after{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.45) 50%,transparent 58%);transform:translateX(-70%);animation:displayShine 4s ease-in-out infinite}
+@keyframes solBob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 7px))}}
 @keyframes displayShine{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(70%)}}
 /* food robot */
 .ov-food .s-lid.l{left:24.7%;top:56.2%;width:3.7%;height:8.4%}
@@ -288,11 +289,11 @@ section{position:relative}
 
 /* ---------- hero robot animation v2: subtle drive + LED blink + perspective side ads ---------- */
 .hero-stage{height:min(72svh,680px);container-type:size}
-.hero-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+.hero-drive{position:absolute;inset:0;animation:robotDrive 7s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
 .hero-parallax{position:absolute;inset:0;will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hero-bob{position:absolute;inset:0;animation:robotBob 3.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
-@keyframes robotDrive{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
-@keyframes robotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes robotDrive{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@keyframes robotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .robot-fx{position:absolute;left:50%;top:62%;aspect-ratio:1400/788;width:max(112cqw,calc(112cqh * 1400 / 788));transform:translate(-50%,-62%);pointer-events:none}
 .robot-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none}
 .ground-shadow{position:absolute;left:31%;top:82.5%;width:52%;height:5.5%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 68%);filter:blur(6px);animation:shadowMove 11s cubic-bezier(.45,0,.55,1) infinite alternate}
@@ -322,7 +323,7 @@ section{position:relative}
 .ad-slide:nth-child(3){background:linear-gradient(140deg,rgba(139,233,226,.97),rgba(43,179,163,.97));animation-delay:9s}
 .ad-slide:nth-child(4){background:linear-gradient(140deg,rgba(243,248,236,.97),rgba(200,241,105,.97));animation-delay:13.5s}
 @keyframes adCycle{0%{opacity:0}3.5%,21%{opacity:1}25%,100%{opacity:0}}
-.side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.22) 49%,transparent 64%);transform:translateX(-130%);animation:adShine 4.5s ease-in-out infinite}
+.side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.38) 49%,transparent 64%);transform:translateX(-130%);animation:adShine 4.5s ease-in-out infinite}
 @keyframes adShine{45%,100%{transform:translateX(130%)}}
 @media(max-width:640px){
 .hero-stage{height:min(78vw,320px);margin-top:38px;border-radius:26px 26px 0 0;background:radial-gradient(120% 120% at 50% 30%,#123524,#06150c 70%)}

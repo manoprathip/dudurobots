@@ -160,39 +160,6 @@ section{position:relative}
 .on-dark .hl{color:var(--lime)}
 
 
-/* hero robot fx layer: match rendered (cover) image rect so eyes/ads align at any size */
-(function(){
-  var stage=document.getElementById("heroStage"), fx=document.getElementById("robotFx");
-  if(!stage||!fx) return;
-  function fit(){
-    var W=stage.clientWidth,H=stage.clientHeight, iw=1400, ih=788;
-    var zoom=W<640?1:1.12, sc=Math.max(W/iw,H/ih)*zoom, w=iw*sc, h=ih*sc;
-    fx.style.width=w+"px"; fx.style.height=h+"px";
-    fx.style.left=((W-w)/2)+"px"; fx.style.top=((H-h)*(W<640?0.5:0.62))+"px"; fx.style.right="auto"; fx.style.bottom="auto";
-  }
-  fit(); window.addEventListener("resize",fit);
-})();
-/* natural LED blink: irregular interval, fast close, brief hold, slower open, occasional double-blink */
-(function(){
-  var fx=document.getElementById("robotFx");
-  if(!fx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  function blink(done){
-    fx.classList.remove("opening"); fx.classList.add("blinking");
-    setTimeout(function(){
-      fx.classList.add("opening"); fx.classList.remove("blinking");
-      setTimeout(done,180);
-    },135);
-  }
-  function schedule(){
-    setTimeout(function(){
-      blink(function(){
-        if(Math.random()<0.18){ setTimeout(function(){ blink(schedule); },190); }
-        else schedule();
-      });
-    }, 2400 + Math.random()*3600);
-  }
-  schedule();
-})();
 
 
 /* ---------- solutions tabs ---------- */
@@ -262,13 +229,13 @@ section{position:relative}
 .sim-log li.done .dot{background:var(--lime);box-shadow:0 0 12px var(--lime)}
 
 /* ---------- hero robot animation v2: subtle drive + LED blink + perspective side ads ---------- */
-.hero-stage{height:min(72svh,680px)}
+.hero-stage{height:min(72svh,680px);container-type:size}
 .hero-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
 .hero-parallax{position:absolute;inset:0;will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .hero-bob{position:absolute;inset:0;animation:robotBob 3.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
 @keyframes robotDrive{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
 @keyframes robotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.robot-fx{position:absolute;inset:0;pointer-events:none}
+.robot-fx{position:absolute;left:50%;top:62%;aspect-ratio:1400/788;width:max(112cqw,calc(112cqh * 1400 / 788));transform:translate(-50%,-62%);pointer-events:none}
 .robot-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none}
 .ground-shadow{position:absolute;left:31%;top:82.5%;width:52%;height:5.5%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 68%);filter:blur(6px);animation:shadowMove 11s cubic-bezier(.45,0,.55,1) infinite alternate}
 @keyframes shadowMove{from{transform:translateX(9px) scaleX(.985);opacity:.75}to{transform:translateX(-9px) scaleX(1.015);opacity:.95}}
@@ -287,7 +254,7 @@ section{position:relative}
 .robot-fx.opening .eye-lid{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
 /* side screen: matched to image screen, slight perspective, soft crossfade only */
 /* panel inset INSIDE measured display rect (59.8-76.9% x, 33.2-59.4% y) */
-.side-ads{position:absolute;left:60.35%;top:33.9%;width:16.05%;height:24.9%;border-radius:7% / 9%;overflow:hidden;container-type:inline-size;transform:perspective(900px) rotateY(-2.5deg) skewY(.3deg);transform-origin:0 50%;box-shadow:inset 0 0 0 1px rgba(6,21,12,.35),inset 0 0 34px rgba(6,21,12,.30),inset 0 1px 0 rgba(255,255,255,.45),0 0 22px rgba(168,236,63,.28)}
+.side-ads{position:absolute;left:60.7%;top:34.1%;width:19.3%;height:24.3%;border-radius:7% / 9%;overflow:hidden;container-type:inline-size;transform:perspective(1100px) rotateY(-1.6deg) skewY(.2deg);transform-origin:50% 50%;box-shadow:inset 0 0 0 1px rgba(6,21,12,.35),inset 0 0 34px rgba(6,21,12,.30),inset 0 1px 0 rgba(255,255,255,.45),0 0 22px rgba(168,236,63,.28)}
 .side-ads::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(6,21,12,.20) 100%),linear-gradient(180deg,rgba(255,255,255,.14),transparent 32%);box-shadow:inset 0 0 26px rgba(6,21,12,.35)}
 .ad-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;padding:9% 7%;opacity:0;overflow:hidden;animation:adCycle 18s ease-in-out infinite;color:#081b10;font-family:var(--font-d)}
 .ad-slide .ad-ic{font-size:clamp(15px,17cqw,40px);line-height:1}
@@ -301,7 +268,8 @@ section{position:relative}
 .side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.22) 49%,transparent 64%);transform:translateX(-130%);animation:adShine 4.5s ease-in-out infinite}
 @keyframes adShine{45%,100%{transform:translateX(130%)}}
 @media(max-width:640px){
-.hero-stage{height:min(86vw,340px);margin-top:38px;border-radius:26px 26px 0 0}
+.hero-stage{height:min(78vw,320px);margin-top:38px;border-radius:26px 26px 0 0;background:radial-gradient(120% 120% at 50% 30%,#123524,#06150c 70%)}
+.robot-fx{top:50%;width:138cqw;transform:translate(-58%,-50%)}
 .chip-b{display:none}
 .chip-a{top:10px;left:10px;padding:8px 10px;font-size:11px}.chip-a .ic{width:30px;height:30px;font-size:15px}
 }
@@ -1164,6 +1132,29 @@ var io=new IntersectionObserver(function(entries){
   });
 },{threshold:.35});
 io.observe(document.getElementById("live"));
+})();
+</script>
+<script>
+/* natural LED blink: irregular interval, fast close, brief hold, slower open, occasional double-blink */
+(function(){
+  var fx=document.getElementById("robotFx");
+  if(!fx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function blink(done){
+    fx.classList.remove("opening"); fx.classList.add("blinking");
+    setTimeout(function(){
+      fx.classList.add("opening"); fx.classList.remove("blinking");
+      setTimeout(done,180);
+    },135);
+  }
+  function schedule(){
+    setTimeout(function(){
+      blink(function(){
+        if(Math.random()<0.18){ setTimeout(function(){ blink(schedule); },190); }
+        else schedule();
+      });
+    }, 2400 + Math.random()*3600);
+  }
+  schedule();
 })();
 </script>
 </body>

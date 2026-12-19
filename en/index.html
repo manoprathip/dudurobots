@@ -159,6 +159,20 @@ section{position:relative}
 .hl{color:var(--lime2)}
 .on-dark .hl{color:var(--lime)}
 
+
+/* hero robot fx layer: match rendered (cover) image rect so eyes/ads align at any size */
+(function(){
+  var stage=document.getElementById("heroStage"), fx=document.getElementById("robotFx");
+  if(!stage||!fx) return;
+  function fit(){
+    var W=stage.clientWidth,H=stage.clientHeight, iw=1400, ih=788;
+    var sc=Math.max(W/iw,H/ih)*1.12, w=iw*sc, h=ih*sc;
+    fx.style.width=w+"px"; fx.style.height=h+"px";
+    fx.style.left=((W-w)/2)+"px"; fx.style.top=((H-h)*0.62)+"px"; fx.style.right="auto"; fx.style.bottom="auto";
+  }
+  fit(); window.addEventListener("resize",fit);
+})();
+
 /* ---------- solutions tabs ---------- */
 .solutions{background:var(--cream);border-radius:44px 44px 0 0;margin-top:-26px;z-index:4}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
@@ -224,6 +238,38 @@ section{position:relative}
 .sim-log li.done{opacity:1;color:var(--cream)}
 .sim-log li .dot{width:9px;height:9px;border-radius:50%;background:rgba(243,248,236,.3);margin-top:5px;flex:none}
 .sim-log li.done .dot{background:var(--lime);box-shadow:0 0 12px var(--lime)}
+
+/* ---------- hero robot animation: drive + blink + side ads ---------- */
+.hero-stage{height:min(72svh,680px)}
+.hero-drive{position:absolute;inset:0;animation:robotDrive 7s ease-in-out infinite alternate;will-change:transform}
+.hero-parallax{position:absolute;inset:0;will-change:transform}
+.hero-bob{position:absolute;inset:0;animation:robotBob 2.6s ease-in-out infinite;will-change:transform}
+@keyframes robotDrive{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
+@keyframes robotBob{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-7px) rotate(.25deg)}}
+.robot-fx{position:absolute;inset:0;pointer-events:none}
+.robot-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none}
+.drive-lines{position:absolute;inset:auto 0 9% 0;height:90px;z-index:1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(168,236,63,.35) 46px 74px,transparent 74px 120px);background-size:240px 3px;background-repeat:repeat-x;background-position:0 78px;animation:driveLines 1.15s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+@keyframes driveLines{to{background-position:-240px 78px}}
+.eye-lid{position:absolute;top:43.8%;width:4.4%;height:8%;background:#050807;border-radius:50%;transform:scaleY(0);transform-origin:center;animation:eyeBlink 4.6s ease-in-out infinite;box-shadow:0 0 18px 6px rgba(5,8,7,.85)}
+.eye-lid.l{left:34.3%}.eye-lid.r{left:40.6%}
+@keyframes eyeBlink{0%,88%,100%{transform:scaleY(0)}91%,94%{transform:scaleY(1)}97%{transform:scaleY(0)}}
+.eye-glow{position:absolute;top:44.6%;width:4%;height:6.4%;border-radius:50%;background:radial-gradient(ellipse,rgba(168,236,63,.55),transparent 70%);animation:eyeGlow 4.6s ease-in-out infinite}
+.eye-glow.l{left:34.5%}.eye-glow.r{left:40.8%}
+@keyframes eyeGlow{0%,88%,100%{opacity:.55}91%,94%{opacity:0}97%{opacity:.55}}
+.side-ads{position:absolute;left:59.4%;top:34.4%;width:19.7%;height:28.4%;border-radius:9% / 7%;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(6,21,12,.35),0 0 34px rgba(168,236,63,.45)}
+.ad-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;text-align:center;padding:6%;opacity:0;animation:adCycle 12s ease-in-out infinite;color:#081b10;font-family:var(--font-d)}
+.ad-slide .ad-ic{font-size:clamp(20px,3.4vw,44px);line-height:1}
+.ad-slide b{font-size:clamp(11px,1.7vw,24px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.ad-slide small{font-family:var(--font-m);font-size:clamp(7px,.85vw,12px);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
+.ad-slide:nth-child(1){background:linear-gradient(140deg,#c8f169,#7ed321);opacity:1}
+.ad-slide:nth-child(2){background:linear-gradient(140deg,#ffd166,#ff8a3d);animation-delay:3s}
+.ad-slide:nth-child(3){background:linear-gradient(140deg,#8be9e2,#2bb3a3);animation-delay:6s}
+.ad-slide:nth-child(4){background:linear-gradient(140deg,#f3f8ec,#c8f169);animation-delay:9s}
+@keyframes adCycle{0%{opacity:0;transform:translateX(14%) scale(1.04)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateX(-14%) scale(.98)}}
+.side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:adShine 3s ease-in-out infinite}
+@keyframes adShine{55%,100%{transform:translateX(120%)}}
+@media(max-width:640px){.hero-drive{animation-duration:9s}.ad-slide b{font-size:11px}.ad-slide .ad-ic{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.eye-lid,.eye-glow,.ad-slide,.side-ads::after{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid{transform:scaleY(0)}}
 </style>
 </head>
 <body>
@@ -301,7 +347,7 @@ section{position:relative}
         <div class="core">↓</div>
       </div>
       <div class="hero-stage" id="heroStage">
-        <img id="heroImg" data-img="hero" src="" alt="DUDU autonomous delivery robot with glowing lime eyes and a bright side advertising screen">
+        <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="DUDU autonomous delivery robot with glowing lime eyes and a bright side advertising screen"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Lunch at Globo</b><small>-20% today</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snacks on the move</b><small>Order now</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>New collection</b><small>Level 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Your brand here</b><small>DUDU advertising</small></div></div></div></div></div></div>
         <div class="chip chip-a"><span class="ic">🍔</span><span><small>Now delivering</small>Lunch → Shop staff, Level 1</span></div>
         <div class="chip chip-b"><span class="ic">📣</span><span><small>Your brand here</small>Advertising on the move</span></div>
         <div class="chip chip-c"><span class="ic">🥤</span><span><small>Mobile vending</small>Snacks &amp; soft drinks</span></div>
@@ -847,13 +893,13 @@ if(fine && !reduced){
     el.addEventListener("mouseleave", function(){ el.style.transform=""; });
   });
   /* hero parallax */
-  var stage=document.getElementById("heroStage"), himg=document.getElementById("heroImg");
+  var stage=document.getElementById("heroStage"), himg=document.getElementById("heroParallax");
   stage.addEventListener("mousemove", function(e){
     var r=stage.getBoundingClientRect();
     var dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
-    himg.style.transform="scale(1.12) translate("+(dx*-22)+"px,"+(dy*-16)+"px)";
+    himg.style.transform="translate("+(dx*-22)+"px,"+(dy*-16)+"px)";
   });
-  stage.addEventListener("mouseleave", function(){ himg.style.transform="scale(1.12)"; });
+  stage.addEventListener("mouseleave", function(){ himg.style.transform=""; });
 }
 
 /* ---------- solutions tabs ---------- */
@@ -964,7 +1010,7 @@ if(window.gsap && !reduced){
     .from(".chip",{scale:.6,opacity:0,duration:.6,stagger:.14,ease:"back.out(2.2)"},"-=.45");
 
   /* hero image parallax on scroll */
-  gsap.to("#heroImg",{yPercent:9,ease:"none",
+  gsap.to("#heroParallax",{yPercent:4,ease:"none",
     scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
 
   /* section heading line reveals */

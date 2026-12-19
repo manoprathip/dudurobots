@@ -342,7 +342,7 @@ section{position:relative}
 .chip-a{top:10px;left:10px;padding:8px 10px;font-size:11px}.chip-a .ic{width:30px;height:30px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after,.wheel i{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
-.hero-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.hero-stage.video-on .hero-video{opacity:1}.hero-stage.video-on::after{z-index:2;pointer-events:none}.hero-stage .chip{z-index:3}.hero-stage.video-on .hero-drive,.hero-stage.video-on .drive-lines{visibility:hidden}.panel-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.panel-media.video-on .panel-video{opacity:1}.panel-media.video-on .panel-drive,.panel-media.video-on .panel-fx{animation:none}.panel-media.video-on .sol-ov{display:none!important}</style>
+.hero-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.hero-stage.video-on .hero-video{opacity:1}.hero-stage.video-on::after{z-index:2;pointer-events:none}.hero-stage .chip{z-index:3}.hero-stage.video-on .hero-drive,.hero-stage.video-on .drive-lines{visibility:hidden}.panel-video{position:absolute;inset:0;z-index:5;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.panel-media.video-on .panel-video{opacity:1}.panel-media.video-on #panelImg{opacity:0}.panel-media.video-on .panel-drive{animation:none;transform:none}.panel-media.video-on .panel-fx{animation:none;transform:translate(-50%,-50%)!important}.panel-media.video-on .sol-ov{display:none!important}</style>
 </head>
 <body>
 
@@ -1062,7 +1062,7 @@ setTab(0);
     };
     if(loaded[name]){start();return;}
     loaded[name]=true;
-    var s=document.createElement("script");s.src=base+"svc-"+name+".js";s.onload=start;document.head.appendChild(s);
+    var s=document.createElement("script");s.src=base+"svc-"+name+".js";s.onload=start;s.onerror=function(){loaded[name]=false};document.head.appendChild(s);
   }
   window.__svcVideo=play;
   new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)play(current);else vid.pause();},{threshold:.25}).observe(media);

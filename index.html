@@ -172,6 +172,28 @@ section{position:relative}
   }
   fit(); window.addEventListener("resize",fit);
 })();
+/* natural LED blink: irregular interval, fast close, brief hold, slower open, occasional double-blink */
+(function(){
+  var fx=document.getElementById("robotFx");
+  if(!fx || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function blink(done){
+    fx.classList.remove("opening"); fx.classList.add("blinking");
+    setTimeout(function(){
+      fx.classList.add("opening"); fx.classList.remove("blinking");
+      setTimeout(done,180);
+    },135);
+  }
+  function schedule(){
+    setTimeout(function(){
+      blink(function(){
+        if(Math.random()<0.18){ setTimeout(function(){ blink(schedule); },190); }
+        else schedule();
+      });
+    }, 2400 + Math.random()*3600);
+  }
+  schedule();
+})();
+
 
 /* ---------- solutions tabs ---------- */
 .solutions{background:var(--cream);border-radius:44px 44px 0 0;margin-top:-26px;z-index:4}
@@ -239,37 +261,45 @@ section{position:relative}
 .sim-log li .dot{width:9px;height:9px;border-radius:50%;background:rgba(243,248,236,.3);margin-top:5px;flex:none}
 .sim-log li.done .dot{background:var(--lime);box-shadow:0 0 12px var(--lime)}
 
-/* ---------- hero robot animation: drive + blink + side ads ---------- */
+/* ---------- hero robot animation v2: subtle drive + LED blink + perspective side ads ---------- */
 .hero-stage{height:min(72svh,680px)}
-.hero-drive{position:absolute;inset:0;animation:robotDrive 7s ease-in-out infinite alternate;will-change:transform}
-.hero-parallax{position:absolute;inset:0;will-change:transform}
-.hero-bob{position:absolute;inset:0;animation:robotBob 2.6s ease-in-out infinite;will-change:transform}
-@keyframes robotDrive{from{transform:translateX(-16px)}to{transform:translateX(16px)}}
-@keyframes robotBob{0%,100%{transform:translateY(0) rotate(-.25deg)}50%{transform:translateY(-7px) rotate(.25deg)}}
+.hero-drive{position:absolute;inset:0;animation:robotDrive 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+.hero-parallax{position:absolute;inset:0;will-change:transform;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hero-bob{position:absolute;inset:0;animation:robotBob 3.6s cubic-bezier(.45,0,.55,1) infinite;will-change:transform}
+@keyframes robotDrive{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@keyframes robotBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .robot-fx{position:absolute;inset:0;pointer-events:none}
 .robot-fx img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;transform:none}
-.drive-lines{position:absolute;inset:auto 0 9% 0;height:90px;z-index:1;pointer-events:none;opacity:.5;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(168,236,63,.35) 46px 74px,transparent 74px 120px);background-size:240px 3px;background-repeat:repeat-x;background-position:0 78px;animation:driveLines 1.15s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-@keyframes driveLines{to{background-position:-240px 78px}}
-.eye-lid{position:absolute;top:43.8%;width:4.4%;height:8%;background:#050807;border-radius:50%;transform:scaleY(0);transform-origin:center;animation:eyeBlink 4.6s ease-in-out infinite;box-shadow:0 0 18px 6px rgba(5,8,7,.85)}
-.eye-lid.l{left:34.3%}.eye-lid.r{left:40.6%}
-@keyframes eyeBlink{0%,88%,100%{transform:scaleY(0)}91%,94%{transform:scaleY(1)}97%{transform:scaleY(0)}}
-.eye-glow{position:absolute;top:44.6%;width:4%;height:6.4%;border-radius:50%;background:radial-gradient(ellipse,rgba(168,236,63,.55),transparent 70%);animation:eyeGlow 4.6s ease-in-out infinite}
-.eye-glow.l{left:34.5%}.eye-glow.r{left:40.8%}
-@keyframes eyeGlow{0%,88%,100%{opacity:.55}91%,94%{opacity:0}97%{opacity:.55}}
-.side-ads{position:absolute;left:59.4%;top:34.4%;width:19.7%;height:28.4%;border-radius:9% / 7%;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(6,21,12,.35),0 0 34px rgba(168,236,63,.45)}
-.ad-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;text-align:center;padding:6%;opacity:0;animation:adCycle 12s ease-in-out infinite;color:#081b10;font-family:var(--font-d)}
-.ad-slide .ad-ic{font-size:clamp(20px,3.4vw,44px);line-height:1}
-.ad-slide b{font-size:clamp(11px,1.7vw,24px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.ground-shadow{position:absolute;left:31%;top:82.5%;width:52%;height:5.5%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 68%);filter:blur(6px);animation:shadowMove 11s cubic-bezier(.45,0,.55,1) infinite alternate}
+@keyframes shadowMove{from{transform:translateX(9px) scaleX(.985);opacity:.75}to{transform:translateX(-9px) scaleX(1.015);opacity:.95}}
+.drive-lines{position:absolute;inset:auto 0 8% 0;height:70px;z-index:1;pointer-events:none;opacity:.16;background:repeating-linear-gradient(90deg,transparent 0 70px,rgba(168,236,63,.5) 70px 96px,transparent 96px 180px);background-size:360px 2px;background-repeat:repeat-x;background-position:0 60px;animation:driveLines 3.2s linear infinite;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+@keyframes driveLines{to{background-position:-360px 60px}}
+/* LED eyes: feathered visor patch closes top-down fast, lime pixel dash = closed eye */
+.eye-lid{position:absolute;top:44.6%;height:7.6%;background:radial-gradient(ellipse at 50% 42%,rgba(9,16,12,.97) 55%,rgba(9,16,12,0) 78%);border-radius:50%;transform:scaleY(0);transform-origin:50% 0;transition:transform .09s cubic-bezier(.6,0,.9,.4)}
+.eye-lid.l{left:35.55%;width:3.05%}.eye-lid.r{left:41.7%;width:4.4%}
+.eye-dash{position:absolute;top:49.6%;height:.85%;border-radius:99px;background:repeating-linear-gradient(90deg,#c6ff7d 0 7px,transparent 7px 10px);box-shadow:0 0 12px rgba(168,236,63,.9);opacity:0;transition:opacity .05s}
+.eye-dash.l{left:36.15%;width:1.95%}.eye-dash.r{left:42.6%;width:2.8%}
+.eye-glow{position:absolute;top:45.2%;width:4.2%;height:6.2%;border-radius:50%;background:radial-gradient(ellipse,rgba(168,236,63,.4),transparent 70%);transition:opacity .09s}
+.eye-glow.l{left:35.4%}.eye-glow.r{left:41.8%}
+.robot-fx.blinking .eye-lid{transform:scaleY(1)}
+.robot-fx.blinking .eye-dash{opacity:1;transition-delay:.055s}
+.robot-fx.blinking .eye-glow{opacity:0}
+.robot-fx.opening .eye-lid{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
+/* side screen: matched to image screen, slight perspective, soft crossfade only */
+.side-ads{position:absolute;left:59.55%;top:34.55%;width:19.55%;height:28.15%;border-radius:8.5% / 6.5%;overflow:hidden;transform:perspective(900px) rotateY(-3.5deg) skewY(.4deg);transform-origin:0 50%;box-shadow:inset 0 0 0 2px rgba(6,21,12,.4),inset 0 0 42px rgba(6,21,12,.28),0 0 30px rgba(168,236,63,.35)}
+.ad-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;text-align:center;padding:6%;opacity:0;animation:adCycle 18s ease-in-out infinite;color:#081b10;font-family:var(--font-d)}
+.ad-slide .ad-ic{font-size:clamp(20px,3.2vw,42px);line-height:1}
+.ad-slide b{font-size:clamp(11px,1.65vw,23px);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
 .ad-slide small{font-family:var(--font-m);font-size:clamp(7px,.85vw,12px);letter-spacing:.18em;text-transform:uppercase;opacity:.75}
 .ad-slide:nth-child(1){background:linear-gradient(140deg,#c8f169,#7ed321);opacity:1}
-.ad-slide:nth-child(2){background:linear-gradient(140deg,#ffd166,#ff8a3d);animation-delay:3s}
-.ad-slide:nth-child(3){background:linear-gradient(140deg,#8be9e2,#2bb3a3);animation-delay:6s}
-.ad-slide:nth-child(4){background:linear-gradient(140deg,#f3f8ec,#c8f169);animation-delay:9s}
-@keyframes adCycle{0%{opacity:0;transform:translateX(14%) scale(1.04)}4%,21%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateX(-14%) scale(.98)}}
-.side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 48%,transparent 62%);transform:translateX(-120%);animation:adShine 3s ease-in-out infinite}
-@keyframes adShine{55%,100%{transform:translateX(120%)}}
-@media(max-width:640px){.hero-drive{animation-duration:9s}.ad-slide b{font-size:11px}.ad-slide .ad-ic{font-size:20px}}
-@media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.eye-lid,.eye-glow,.ad-slide,.side-ads::after{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid{transform:scaleY(0)}}
+.ad-slide:nth-child(2){background:linear-gradient(140deg,#ffd166,#ff8a3d);animation-delay:4.5s}
+.ad-slide:nth-child(3){background:linear-gradient(140deg,#8be9e2,#2bb3a3);animation-delay:9s}
+.ad-slide:nth-child(4){background:linear-gradient(140deg,#f3f8ec,#c8f169);animation-delay:13.5s}
+@keyframes adCycle{0%{opacity:0}3.5%,21%{opacity:1}25%,100%{opacity:0}}
+.side-ads::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.22) 49%,transparent 64%);transform:translateX(-130%);animation:adShine 4.5s ease-in-out infinite}
+@keyframes adShine{45%,100%{transform:translateX(130%)}}
+@media(max-width:640px){.ad-slide b{font-size:11px}.ad-slide .ad-ic{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
 </style>
 </head>
 <body>
@@ -347,7 +377,7 @@ section{position:relative}
         <div class="core">↓</div>
       </div>
       <div class="hero-stage" id="heroStage">
-        <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="Robot autonomo DUDU per le consegne, con occhi verde lime luminosi e un luminoso schermo pubblicitario laterale"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Pranzo al Globo</b><small>-20% oggi</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snack in movimento</b><small>Ordina ora</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>Nuova collezione</b><small>Piano 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Il tuo brand qui</b><small>Pubblicità DUDU</small></div></div></div></div></div></div>
+        <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="Robot autonomo DUDU per le consegne, con occhi verde lime luminosi e un luminoso schermo pubblicitario laterale"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="eye-dash l" aria-hidden="true"></div><div class="eye-dash r" aria-hidden="true"></div><div class="ground-shadow" aria-hidden="true"></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Pranzo al Globo</b><small>-20% oggi</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snack in movimento</b><small>Ordina ora</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>Nuova collezione</b><small>Piano 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Il tuo brand qui</b><small>Pubblicità DUDU</small></div></div></div></div></div></div>
         <div class="chip chip-a"><span class="ic">🍔</span><span><small>Consegna in corso</small>Pranzo → personale negozio, Piano 1</span></div>
         <div class="chip chip-b"><span class="ic">📣</span><span><small>Il tuo brand qui</small>Pubblicità in movimento</span></div>
         <div class="chip chip-c"><span class="ic">🥤</span><span><small>Vending mobile</small>Snack e bibite</span></div>

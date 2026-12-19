@@ -342,7 +342,7 @@ section{position:relative}
 .chip-a{top:10px;left:10px;padding:8px 10px;font-size:11px}.chip-a .ic{width:30px;height:30px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after,.wheel i{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
-</style>
+.hero-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.hero-stage.video-on .hero-video{opacity:1}.hero-stage.video-on::after{z-index:2;pointer-events:none}.hero-stage .chip{z-index:3}.hero-stage.video-on .hero-drive,.hero-stage.video-on .drive-lines{visibility:hidden}</style>
 </head>
 <body>
 
@@ -420,7 +420,7 @@ section{position:relative}
       </div>
       <div class="hero-stage" id="heroStage">
         <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="DUDU autonomous delivery robot with glowing lime eyes and a bright side advertising screen"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="eye-dash l" aria-hidden="true"></div><div class="eye-dash r" aria-hidden="true"></div><div class="ground-shadow" aria-hidden="true"></div><div class="wheel w1" aria-hidden="true"><i></i></div><div class="wheel w2" aria-hidden="true"><i></i></div><div class="wheel w3" aria-hidden="true"><i></i></div><div class="wheel w4" aria-hidden="true"><i></i></div><div class="wheel w5" aria-hidden="true"><i></i></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Lunch at Globo</b><small>-20% today</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snacks on the move</b><small>Order now</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>New collection</b><small>Level 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Your brand here</b><small>DUDU advertising</small></div></div></div></div></div></div>
-        <div class="chip chip-a"><span class="ic">🍔</span><span><small>Now delivering</small>Lunch → Shop staff, Level 1</span></div>
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-label="Video: autonomous DUDU robot delivering food in a shopping centre, with ads on its side display"></video><div class="chip chip-a"><span class="ic">🍔</span><span><small>Now delivering</small>Lunch → Shop staff, Level 1</span></div>
         <div class="chip chip-b"><span class="ic">📣</span><span><small>Your brand here</small>Advertising on the move</span></div>
         <div class="chip chip-c"><span class="ic">🥤</span><span><small>Mobile vending</small>Snacks &amp; soft drinks</span></div>
       </div>
@@ -1246,5 +1246,5 @@ io.observe(document.getElementById("live"));
   schedule();
 })();
 </script>
-</body>
+<script src="../assets/hero-video.js" defer></script></body>
 </html>

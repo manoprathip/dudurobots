@@ -342,7 +342,7 @@ section{position:relative}
 .chip-a{top:10px;left:10px;padding:8px 10px;font-size:11px}.chip-a .ic{width:30px;height:30px;font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after,.wheel i{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
-</style>
+.hero-video{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}.hero-stage.video-on .hero-video{opacity:1}.hero-stage.video-on::after{z-index:2;pointer-events:none}.hero-stage .chip{z-index:3}.hero-stage.video-on .hero-drive,.hero-stage.video-on .drive-lines{visibility:hidden}</style>
 </head>
 <body>
 
@@ -420,7 +420,7 @@ section{position:relative}
       </div>
       <div class="hero-stage" id="heroStage">
         <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="Robot autonomo DUDU per le consegne, con occhi verde lime luminosi e un luminoso schermo pubblicitario laterale"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="eye-dash l" aria-hidden="true"></div><div class="eye-dash r" aria-hidden="true"></div><div class="ground-shadow" aria-hidden="true"></div><div class="wheel w1" aria-hidden="true"><i></i></div><div class="wheel w2" aria-hidden="true"><i></i></div><div class="wheel w3" aria-hidden="true"><i></i></div><div class="wheel w4" aria-hidden="true"><i></i></div><div class="wheel w5" aria-hidden="true"><i></i></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Pranzo al Globo</b><small>-20% oggi</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snack in movimento</b><small>Ordina ora</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>Nuova collezione</b><small>Piano 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Il tuo brand qui</b><small>Pubblicità DUDU</small></div></div></div></div></div></div>
-        <div class="chip chip-a"><span class="ic">🍔</span><span><small>Consegna in corso</small>Pranzo → personale negozio, Piano 1</span></div>
+        <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" aria-label="Video: robot DUDU autonomo che consegna cibo in un centro commerciale, con pubblicità sullo schermo laterale"></video><div class="chip chip-a"><span class="ic">🍔</span><span><small>Consegna in corso</small>Pranzo → personale negozio, Piano 1</span></div>
         <div class="chip chip-b"><span class="ic">📣</span><span><small>Il tuo brand qui</small>Pubblicità in movimento</span></div>
         <div class="chip chip-c"><span class="ic">🥤</span><span><small>Vending mobile</small>Snack e bibite</span></div>
       </div>
@@ -1246,5 +1246,5 @@ io.observe(document.getElementById("live"));
   schedule();
 })();
 </script>
-</body>
+<script src="assets/hero-video.js" defer></script></body>
 </html>

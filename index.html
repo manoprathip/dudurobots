@@ -127,6 +127,16 @@ h1 .dot{color:var(--lime)}
 .chip-b{bottom:26px;right:22px;animation:floaty 6s ease-in-out infinite reverse}
 .chip-c{bottom:26px;left:22px;animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{50%{transform:translateY(-12px)}}
+
+/* tyres: rotating rim highlights on every wheel, synced to 11s drive sway */
+.wheel{position:absolute;border-radius:50%;overflow:hidden;pointer-events:none;opacity:.85}
+.wheel i{position:absolute;inset:-18%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 14deg,rgba(8,27,16,.42) 18deg 30deg,rgba(198,255,125,.75) 32deg 38deg,transparent 42deg 74deg,rgba(8,27,16,.38) 78deg 90deg,transparent 94deg 154deg,rgba(8,27,16,.42) 158deg 170deg,rgba(198,255,125,.7) 172deg 178deg,transparent 182deg 234deg,rgba(8,27,16,.36) 238deg 250deg,transparent 254deg 314deg,rgba(8,27,16,.42) 318deg 330deg,rgba(198,255,125,.75) 332deg 338deg,transparent 342deg 360deg);-webkit-mask:radial-gradient(ellipse closest-side,transparent 50%,#000 55%,#000 84%,transparent 90%);mask:radial-gradient(ellipse closest-side,transparent 50%,#000 55%,#000 84%,transparent 90%);animation:wheelRock 11s cubic-bezier(.45,0,.55,1) infinite alternate;will-change:transform}
+@keyframes wheelRock{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.wheel.w1{left:53.2%;top:68.1%;width:8.6%;height:14.8%}
+.wheel.w2{left:65.2%;top:68.1%;width:8.6%;height:14.8%}
+.wheel.w3{left:76.7%;top:68.1%;width:8.6%;height:14.8%}
+.wheel.w4{left:31.8%;top:69.3%;width:7.2%;height:13.4%;opacity:.55}
+.wheel.w5{left:42.8%;top:74.6%;width:6.4%;height:9.6%;opacity:.4}
 @media(max-width:640px){.chip-c{display:none}.chip{padding:10px 12px;font-size:12px}}
 .badge-rot{position:absolute;z-index:4;top:-58px;right:26px;width:118px;height:118px;display:none}
 @media(min-width:900px){.badge-rot{display:block}}
@@ -252,13 +262,12 @@ section{position:relative}
 .robot-fx.blinking .eye-dash{opacity:1;transition-delay:.055s}
 .robot-fx.blinking .eye-glow{opacity:0}
 .robot-fx.opening .eye-lid{transition:transform .16s cubic-bezier(.2,.7,.3,1)}
-/* side screen: matched to image screen, slight perspective, soft crossfade only */
-/* panel inset INSIDE measured display rect (59.8-76.9% x, 33.2-59.4% y) */
-.side-ads{position:absolute;left:60.7%;top:34.1%;width:19.3%;height:24.3%;border-radius:7% / 9%;overflow:hidden;container-type:inline-size;transform:perspective(1100px) rotateY(-1.6deg) skewY(.2deg);transform-origin:50% 50%;box-shadow:inset 0 0 0 1px rgba(6,21,12,.35),inset 0 0 34px rgba(6,21,12,.30),inset 0 1px 0 rgba(255,255,255,.45),0 0 22px rgba(168,236,63,.28)}
-.side-ads::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(6,21,12,.20) 100%),linear-gradient(180deg,rgba(255,255,255,.14),transparent 32%);box-shadow:inset 0 0 26px rgba(6,21,12,.35)}
+/* side screen: measured green display x 59.7-77.2%, y 33.0-59.6%; panel inset with clear margin on ALL sides */
+.side-ads{position:absolute;left:61.1%;top:35.1%;width:14.7%;height:22.5%;border-radius:15% / 19%;overflow:hidden;container-type:inline-size;transform:perspective(1000px) rotateY(-1.8deg) skewY(.25deg);transform-origin:50% 50%;border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 0 0 1px rgba(6,21,12,.28),inset 0 2px 10px rgba(255,255,255,.35),inset 0 -14px 24px rgba(6,21,12,.28),inset 10px 0 22px rgba(6,21,12,.16),inset -10px 0 22px rgba(6,21,12,.16),0 0 18px rgba(168,236,63,.22)}
+.side-ads::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,.08) 26%,transparent 44%),radial-gradient(125% 95% at 50% 40%,transparent 52%,rgba(6,21,12,.24) 100%);box-shadow:inset 0 0 26px rgba(6,21,12,.38),inset 0 1px 0 rgba(255,255,255,.5)}
 .ad-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3em;text-align:center;padding:9% 7%;opacity:0;overflow:hidden;animation:adCycle 18s ease-in-out infinite;color:#081b10;font-family:var(--font-d)}
-.ad-slide .ad-ic{font-size:clamp(15px,17cqw,40px);line-height:1}
-.ad-slide b{font-size:clamp(8px,9.4cqw,22px);line-height:1.08;text-transform:uppercase;letter-spacing:0;width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+.ad-slide .ad-ic{font-size:clamp(13px,15cqw,34px);line-height:1}
+.ad-slide b{font-size:clamp(7.5px,9cqw,20px);line-height:1.08;text-transform:uppercase;letter-spacing:0;width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
 .ad-slide small{font-family:var(--font-m);font-size:clamp(5.5px,4.6cqw,11px);letter-spacing:.12em;text-transform:uppercase;opacity:.75;max-width:100%}
 .ad-slide:nth-child(1){background:linear-gradient(140deg,rgba(200,241,105,.97),rgba(126,211,33,.97));opacity:1}
 .ad-slide:nth-child(2){background:linear-gradient(140deg,rgba(255,209,102,.97),rgba(255,138,61,.97));animation-delay:4.5s}
@@ -273,7 +282,7 @@ section{position:relative}
 .chip-b{display:none}
 .chip-a{top:10px;left:10px;padding:8px 10px;font-size:11px}.chip-a .ic{width:30px;height:30px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
+@media(prefers-reduced-motion:reduce){.hero-drive,.hero-bob,.drive-lines,.ground-shadow,.ad-slide,.side-ads::after,.wheel i{animation:none!important}.ad-slide{opacity:0}.ad-slide:nth-child(1){opacity:1}.eye-lid,.eye-dash{display:none}}
 </style>
 </head>
 <body>
@@ -351,7 +360,7 @@ section{position:relative}
         <div class="core">↓</div>
       </div>
       <div class="hero-stage" id="heroStage">
-        <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="Robot autonomo DUDU per le consegne, con occhi verde lime luminosi e un luminoso schermo pubblicitario laterale"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="eye-dash l" aria-hidden="true"></div><div class="eye-dash r" aria-hidden="true"></div><div class="ground-shadow" aria-hidden="true"></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Pranzo al Globo</b><small>-20% oggi</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snack in movimento</b><small>Ordina ora</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>Nuova collezione</b><small>Piano 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Il tuo brand qui</b><small>Pubblicità DUDU</small></div></div></div></div></div></div>
+        <div class="drive-lines" aria-hidden="true"></div><div class="hero-drive"><div class="hero-parallax" id="heroParallax"><div class="hero-bob"><div class="robot-fx" id="robotFx"><img id="heroImg" data-img="hero" src="" alt="Robot autonomo DUDU per le consegne, con occhi verde lime luminosi e un luminoso schermo pubblicitario laterale"><div class="eye-glow l" aria-hidden="true"></div><div class="eye-glow r" aria-hidden="true"></div><div class="eye-lid l" aria-hidden="true"></div><div class="eye-lid r" aria-hidden="true"></div><div class="eye-dash l" aria-hidden="true"></div><div class="eye-dash r" aria-hidden="true"></div><div class="ground-shadow" aria-hidden="true"></div><div class="wheel w1" aria-hidden="true"><i></i></div><div class="wheel w2" aria-hidden="true"><i></i></div><div class="wheel w3" aria-hidden="true"><i></i></div><div class="wheel w4" aria-hidden="true"><i></i></div><div class="wheel w5" aria-hidden="true"><i></i></div><div class="side-ads" aria-hidden="true"><div class="ad-slide"><span class="ad-ic">🍔</span><b>Pranzo al Globo</b><small>-20% oggi</small></div><div class="ad-slide"><span class="ad-ic">🥤</span><b>Snack in movimento</b><small>Ordina ora</small></div><div class="ad-slide"><span class="ad-ic">👟</span><b>Nuova collezione</b><small>Piano 1</small></div><div class="ad-slide"><span class="ad-ic">📣</span><b>Il tuo brand qui</b><small>Pubblicità DUDU</small></div></div></div></div></div></div>
         <div class="chip chip-a"><span class="ic">🍔</span><span><small>Consegna in corso</small>Pranzo → personale negozio, Piano 1</span></div>
         <div class="chip chip-b"><span class="ic">📣</span><span><small>Il tuo brand qui</small>Pubblicità in movimento</span></div>
         <div class="chip chip-c"><span class="ic">🥤</span><span><small>Vending mobile</small>Snack e bibite</span></div>
